@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --color-accent: #c93a42;
+}
+
+body { @apply bg-neutral-100 font-sans text-neutral-700 antialiased dark:bg-neutral-950 dark:text-neutral-300; }
+h1, h2, h3 { @apply font-display text-neutral-800 dark:text-white; }
