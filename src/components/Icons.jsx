@@ -9,8 +9,8 @@ const links = [
 
 export function TechIcon({ name, src }) {
   return (
-    <li className="flex w-20 flex-col items-center gap-2 text-center font-mono text-xs">
-      <img src={src} alt="" className={`size-10 ${['Django', 'GitHub'].includes(name) ? 'dark:invert' : ''}`} />
+    <li className="flex w-24 flex-col items-center gap-3 text-center font-mono text-sm">
+      <img src={src} alt="" className={`size-14 md:size-16 ${['Django', 'GitHub'].includes(name) ? 'dark:invert' : ''}`} />
       {name}
     </li>
   )
@@ -18,10 +18,10 @@ export function TechIcon({ name, src }) {
 
 export function SocialLinks({ className = '' }) {
   return (
-    <div className={`flex gap-4 ${className}`}>
+    <div className={`flex gap-5 ${className}`}>
       {links.map(([label, url, icon, extra]) => (
-        <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label}>
-          <img src={icon} alt="" className={`size-5 ${extra}`} />
+        <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className="transition hover:scale-110">
+          <img src={icon} alt="" className={`size-8 md:size-9 ${extra}`} />
         </a>
       ))}
     </div>

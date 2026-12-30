@@ -8,5 +8,108 @@
   --color-accent: #c93a42;
 }
 
-body { @apply bg-neutral-100 font-sans text-neutral-700 antialiased dark:bg-neutral-950 dark:text-neutral-300; }
-h1, h2, h3 { @apply font-display text-neutral-800 dark:text-white; }
+/* Everything sized in rem grows with these */
+html {
+  font-size: 100%;
+}
+@media (min-width: 48rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 96rem) {
+  html {
+    font-size: 131.25%;
+  }
+}
+
+body {
+  @apply bg-white font-sans text-neutral-700 antialiased dark:bg-neutral-950 dark:text-neutral-300;
+}
+h1,
+h2,
+h3 {
+  @apply font-display text-neutral-800 dark:text-white;
+}
+@utility wrap {
+  @apply w-full px-5 md:px-12 lg:px-24;
+}
+
+/* Landing page: --p goes from 0 to 1 as you scroll */
+.photo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  top: calc(64svh - var(--p) * 52svh);
+  height: calc(35svh + var(--p) * 80svh);
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.3));
+}
+@media (min-width: 48rem) {
+  .photo {
+    left: calc(75% - var(--p) * 25%);
+    top: calc(5.5rem - var(--p) * 2rem);
+    height: calc(100svh - 6.5rem + var(--p) * 60svh);
+  }
+}
+.words {
+  opacity: calc(var(--p) * 2.5);
+  transform: translateX(calc((var(--p) - 1) * 60%))
+    scale(calc(0.85 + var(--p) * 0.15));
+}
+
+/* Entrance animations */
+.drop {
+  animation: drop 1s 0.3s both;
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-5rem);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0.6rem);
+  }
+  80% {
+    transform: translateY(-0.3rem);
+  }
+  100% {
+    transform: none;
+  }
+}
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(1em) rotate(12deg);
+  transition: 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.in .letter {
+  opacity: 1;
+  transform: none;
+}
+.talk {
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(201 58 66 / 0.6);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 1.2rem rgb(201 58 66 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .talk {
+    animation: none;
+  }
+  .letter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
